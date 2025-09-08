@@ -86,7 +86,7 @@ public abstract partial class BaseController : Controller
         //as we do in the /Nop.Web.Framework/Mvc/Filters/PublishModelEventsAttribute.cs for controllers
         var eventPublisher = EngineContext.Current.Resolve<IEventPublisher>();
         await eventPublisher.ModelPreparedAsync(model);
-        
+
         //set model
         ViewData.Model = model;
 
