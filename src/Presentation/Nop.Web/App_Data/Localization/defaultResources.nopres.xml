@@ -18986,9 +18986,6 @@
   <LocaleResource Name="Newsletter.Email.Wrong">
     <Value>Enter valid email</Value>
   </LocaleResource>
-  <LocaleResource Name="Newsletter.Form">
-    <Value>Newsletter form</Value>
-  </LocaleResource>
   <LocaleResource Name="Newsletter.Options.Send">
     <Value>Send</Value>
   </LocaleResource>
