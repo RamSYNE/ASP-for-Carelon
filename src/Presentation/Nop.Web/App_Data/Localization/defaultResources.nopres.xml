@@ -18586,6 +18586,9 @@
   <LocaleResource Name="Order.Cancel">
     <Value>Cancel order</Value>
   </LocaleResource>
+  <LocaleResource Name="Order.Canceled">
+    <Value>Order has been canceled</Value>
+  </LocaleResource>
   <LocaleResource Name="Order.Email">
     <Value>Email</Value>
   </LocaleResource>

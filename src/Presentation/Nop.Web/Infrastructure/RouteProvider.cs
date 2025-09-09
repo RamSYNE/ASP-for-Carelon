@@ -462,7 +462,7 @@ public partial class RouteProvider : BaseRouteProvider, IRouteProvider
 
         //cancel order
         endpointRouteBuilder.MapControllerRoute(name: "CancelOrder",
-            pattern: "orderdetails/cancelorder/{{orderId}}",
+            pattern: $"{lang}orderdetails/cancelorder/{{orderId}}",
             defaults: new { controller = "Order", action = "CancelOrder" });
 
         //order downloads (file result)

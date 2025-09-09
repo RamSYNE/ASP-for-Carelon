@@ -313,6 +313,7 @@ public class LocalizationMigration : MigrationBase
 
             //#7384
             ["Order.Cancel"] = "Cancel order",
+            ["Order.Canceled"] = "Order has been canceled",
             ["Admin.Configuration.Settings.Order.AllowCustomersCancelOrders"] = "Allow customers to cancel orders",
             ["Admin.Configuration.Settings.Order.AllowCustomersCancelOrders.Hint"] = "Check to allow customers to cancel orders",
         }, languageId);

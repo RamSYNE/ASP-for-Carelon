@@ -88,6 +88,7 @@ public partial record OrderDetailsModel : BaseNopEntityModel
 
     public bool ShowVendorName { get; set; }
     public bool ShowProductThumbnail { get; set; }
+    public bool CanCancelOrder { get; set; }
 
 
     #region Nested Classes

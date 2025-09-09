@@ -214,23 +214,23 @@ public partial class OrderController : BasePublicController
         return File(bytes, MimeTypes.ApplicationPdf, string.Format(await _localizationService.GetResourceAsync("PDFInvoice.FileName"), order.CustomOrderNumber) + ".pdf");
     }
 
-    [CheckLanguageSeoCode(ignore: true)]
     public async Task<IActionResult> CancelOrder(int orderId)
     {
         if(!_orderSettings.AllowCustomersCancelOrders)
-            return RedirectToAction("Details", new { orderId });
+            return RedirectToRoute("OrderDetails", new { orderId });
 
         var order = await _orderService.GetOrderByIdAsync(orderId);
         var customer = await _workContext.GetCurrentCustomerAsync();
         if (order == null || customer.Id != order.CustomerId)
             return Challenge();
 
-        if(_orderProcessingService.CanCancelOrder(order))
+        if (_orderProcessingService.CanCancelOrder(order)) 
             await _orderProcessingService.CancelOrderAsync(order, false);
 
         await _orderService.UpdateOrderAsync(order);
+       _notificationService.SuccessNotification(await _localizationService.GetResourceAsync("Order.Canceled"));
 
-        return RedirectToAction("Details", new { orderId });
+        return RedirectToRoute("OrderDetails", new { orderId });
     }
 
     //My account / Order details page / re-order

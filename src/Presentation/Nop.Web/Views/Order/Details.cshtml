@@ -2,11 +2,8 @@
 
 @using Nop.Core.Domain.Catalog
 @using Nop.Core.Domain.Media
-@using Nop.Core.Domain.Orders
-@using Nop.Core.Domain.Payments
 
 @inject MediaSettings mediaSettings
-@inject OrderSettings orderSettings
 
 @{
     if (!Model.PrintMode)
@@ -40,9 +37,7 @@
             {
                 <a href="@Url.RouteUrl("GetOrderPdfInvoice", new { orderId = Model.Id })" class="button-2 pdf-invoice-button">@T("Order.GetPDFInvoice")</a>
             }
-            @if (Model.PaymentStatus == PaymentStatus.Pending 
-                 && Model.OrderStatus != OrderStatus.Cancelled
-                 && orderSettings.AllowCustomersCancelOrders)
+            @if (Model.CanCancelOrder)
             {
                 <a id="cancel_order" href="@Url.RouteUrl("CancelOrder", new { orderId = Model.Id })" class="button-2 cancel-order-button">@T("Order.Cancel")</a>
 
